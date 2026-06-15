@@ -1,0 +1,166 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-gold-light: #F4D06F;
+  --color-gold-primary: #D4AF37;
+  --color-gold-dark: #A87C01;
+  --color-maroon-primary: #6B1F1F;
+  --color-maroon-dark: #4A1212;
+  --color-luxury-black: #0F0F0F;
+  --color-off-white: #F9F8F6;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Cinzel', 'Playfair Display', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Custom Luxury Gradients & Brand Classes */
+.gold-text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #A87C01 0%,
+    #D4AF37 25%,
+    #FDF0CD 50%,
+    #D4AF37 75%,
+    #A87C01 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gold-shimmer-anim 6s linear infinite;
+}
+
+@keyframes gold-shimmer-anim {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 254, 250, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.glass-panel-heavy {
+  background: rgba(253, 250, 243, 0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.glass-nav {
+  background: rgba(253, 250, 243, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* Custom Scroll Progress Bar */
+.scroll-progress-indicator {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6B1F1F, #D4AF37, #F4D06F);
+  z-index: 10000;
+}
+
+/* Dust particles animation */
+@keyframes hoverFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-25px) rotate(180deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(0px) rotate(360deg);
+    opacity: 0.2;
+  }
+}
+
+/* Premium Gold Shimmer Border on Hover */
+.luxury-border-glow {
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+.luxury-border-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(107, 31, 31, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: all 0.5s ease;
+}
+
+.luxury-border-glow:hover::before {
+  background: linear-gradient(135deg, #D4AF37, #6B1F1F, #F4D06F);
+}
+
+.luxury-border-glow:hover {
+  box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Ambient glow utilities */
+.gold-ambient-glow {
+  box-shadow: 0 0 50px 10px rgba(212, 175, 55, 0.04);
+}
+
+.gold-glow-button {
+  box-shadow: 0 4px 20px -5px rgba(212, 175, 55, 0.4);
+  transition: all 0.4s ease;
+}
+
+.gold-glow-button:hover {
+  box-shadow: 0 4px 25px 0px rgba(212, 175, 55, 0.6);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EFE6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6B1F1F;
+}

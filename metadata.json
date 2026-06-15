@@ -1,0 +1,6 @@
+{
+  "name": "Garuda Gold Buying Company",
+  "description": "A fully responsive, premium luxury website for Garuda Gold Buying Company. Every Gold Speaks Something. Offers instant, transparent gold evaluations, real-time rates, and immediate settlements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
